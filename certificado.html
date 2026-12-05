@@ -421,7 +421,7 @@ input[type=range]{width:100%;accent-color:var(--ui)}
 
     <!-- 5. REPOSO -->
     <div class="section reposo-block" id="sec-reposo">
-      <div class="head" data-toggle><span class="num">5</span><h2>Reposo médico absoluto</h2><span class="chev">▾</span></div>
+      <div class="head" data-toggle><span class="num">5</span><h2>Reposo médico</h2><span class="chev">▾</span></div>
       <div class="body">
         <div class="grid3">
           <div class="field"><label>Desde</label><input type="date" id="r_desde"></div>
@@ -15012,7 +15012,7 @@ function bloqueDx(conReposo){
     + L("Cie 10", cie);
   if(conReposo && v("r_dias")){
     const n=+v("r_dias");
-    h += `<p class="ln"><span class="k">Reposo Medico Absoluto: </span>${dosD(n)} (${numeroALetras(n).toUpperCase()} DIAS)</p>`;
+    h += `<p class="ln"><span class="k">Reposo Medico: </span>${dosD(n)} (${numeroALetras(n).toUpperCase()} DIAS)</p>`;
   }
   if(conReposo && v("r_desde")) h += `<p class="ln"><span class="k">Desde: </span><span class="b">${fNum(v("r_desde"))}</span> (${fLetras(v("r_desde"))})</p>`;
   if(conReposo && v("r_hasta")) h += `<p class="ln"><span class="k">Hasta: </span><span class="b">${fNum(v("r_hasta"))}</span> (${fLetras(v("r_hasta"))})</p>`;
