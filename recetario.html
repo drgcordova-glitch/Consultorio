@@ -180,7 +180,7 @@ input[type=color]{padding:2px;height:36px;width:56px;cursor:pointer}
         <div class="custom-c"><span>O propio:</span><input type="color" id="e_color" value="#2f5c9e"></div>
         <div class="subhead">Numeración de recetas</div>
         <div class="grid2">
-          <div class="field"><label>Prefijo <span class="opt">· opcional</span></label><input id="e_rxprefix" placeholder="Ej: R-"></div>
+          <div class="field"><label>Prefijo <span class="opt">· opcional</span></label><input id="e_rxprefix" maxlength="8" placeholder="Ej: R-"></div>
           <div class="field"><label>Próximo número</label><input id="e_rxnext" type="number" min="1" placeholder="1"></div>
         </div>
         <div class="hint">El número avanza solo cada vez que guardas una receta.</div>
@@ -436,7 +436,7 @@ function perfilObj(){const d={};PF.forEach(f=>d[f]=$("#"+f).value);return d;}
 function aplicarPerfil(d){PF.forEach(f=>{if(d[f]!=null&&d[f]!=="")$("#"+f).value=d[f];});pintarSwatches();}
 function loadPerfil(){let d=null;try{d=JSON.parse(lsGet(KEY)||"null");}catch(e){}
   if(!d){try{const c=JSON.parse(lsGet("cert_perfil_v2")||"{}");d={e_color:"#2f5c9e",e_aikey:c.e_aikey,e_aimodel:c.e_aimodel};}catch(e){d={};}}
-  aplicarPerfil(d||{});if(!$("#e_rxnext").value)$("#e_rxnext").value="1";setNumField();}
+  aplicarPerfil(d||{});if($("#e_rxprefix").value.length>8)$("#e_rxprefix").value="";if(!$("#e_rxnext").value)$("#e_rxnext").value="1";setNumField();}
 function savePerfil(){try{localStorage.setItem(KEY,JSON.stringify(perfilObj()));}catch(e){alert("No se pudo guardar.");return;}
   const fl=$("#savedFlag");fl.classList.add("show");setTimeout(()=>fl.classList.remove("show"),1600);$("#sec-cfg").classList.add("collapsed");}
 function backupPerfil(){const b=new Blob([JSON.stringify(perfilObj(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="recetario-datos.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
