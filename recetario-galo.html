@@ -172,8 +172,8 @@ input[type=color]{padding:2px;height:36px;width:56px;cursor:pointer}
       <div class="body">
         <div class="subhead" style="margin-top:8px">Firma al pie</div>
         <div class="grid2">
-          <div class="field"><label>Nombre</label><input id="e_firma1" placeholder="Dr. GALO CÓRDOVA"></div>
-          <div class="field"><label>Cargo</label><input id="e_firma2" placeholder="NEUMÓLOGO"></div>
+          <div class="field"><label>Nombre</label><input id="e_firma1" maxlength="60" placeholder="Dr. GALO CÓRDOVA"></div>
+          <div class="field"><label>Cargo</label><input id="e_firma2" maxlength="40" placeholder="NEUMÓLOGO"></div>
         </div>
         <div class="subhead">Color de acentos</div>
         <div class="swatches" id="swatches"></div>
@@ -436,7 +436,7 @@ function perfilObj(){const d={};PF.forEach(f=>d[f]=$("#"+f).value);return d;}
 function aplicarPerfil(d){PF.forEach(f=>{if(d[f]!=null&&d[f]!=="")$("#"+f).value=d[f];});pintarSwatches();}
 function loadPerfil(){let d=null;try{d=JSON.parse(lsGet(KEY)||"null");}catch(e){}
   if(!d){try{const c=JSON.parse(lsGet("cert_perfil_v2")||"{}");d={e_color:"#2f5c9e",e_aikey:c.e_aikey,e_aimodel:c.e_aimodel};}catch(e){d={};}}
-  aplicarPerfil(d||{});if($("#e_rxprefix").value.length>8)$("#e_rxprefix").value="";if(!$("#e_rxnext").value)$("#e_rxnext").value="1";setNumField();}
+  aplicarPerfil(d||{});if($("#e_rxprefix").value.length>8)$("#e_rxprefix").value="";if($("#e_firma1").value.length>45)$("#e_firma1").value="";if($("#e_firma2").value.length>40)$("#e_firma2").value="";if(!$("#e_rxnext").value)$("#e_rxnext").value="1";setNumField();}
 function savePerfil(){try{localStorage.setItem(KEY,JSON.stringify(perfilObj()));}catch(e){alert("No se pudo guardar.");return;}
   const fl=$("#savedFlag");fl.classList.add("show");setTimeout(()=>fl.classList.remove("show"),1600);$("#sec-cfg").classList.add("collapsed");}
 function backupPerfil(){const b=new Blob([JSON.stringify(perfilObj(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="recetario-datos.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
